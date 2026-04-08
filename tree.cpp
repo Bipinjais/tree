@@ -36,11 +36,51 @@ class tree
 	}
 	return root;
 }
+void inorder(node*root)
+{
+	if(root==NULL)
+	{
+		return;
+	}
+	inorder(root->left);
+	cout<<root->data<<" ";
+	inorder(root->right);
+}
+void preorder(node*root)
+{
+	if(root==NULL)
+	{
+		return;
+	}
+	cout<<root->data<<" ";
+	preorder(root->left);
+	preorder(root->right);
+
+}
+void postorder(node*root)
+{    if(root==NULL)
+{
+	return;
+}
+	postorder(root->left);
+	postorder(root->right);
+	cout<<root->data<<" ";
+}
 
 };
 int main()
 {
+class tree t;
+  t.root = t.insert(t.root,5);
+    t.root = t.insert(t.root,6);
+    t.root = t.insert(t.root,3);
 
+    t.inorder(t.root);
+    cout<<"  ";
+	t.preorder(t.root);
+	    cout<<"  ";
+
+    t.postorder(t.root);    
 	
 	
 	
